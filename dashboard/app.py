@@ -1,16 +1,28 @@
+
 """
 V/Line Regional Train Patronage Forecast Dashboard
 Run with: streamlit run app.py
 """
-import sys
-sys.path.insert(0, "/home/claude/vline-demand-forecasting/src")
+from pathlib import Path
+import importlib.util
 
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
-from importlib import import_module
 
-scenario_logic = import_module("08_scenario_logic")
+# Load scenario_logic.py by exact file path rather than by module name.
+# Module names starting with a digit (08_scenario_logic) aren't valid Python
+# identifiers, so a plain `import` or sys.path-based import_module() is
+# fragile and environment-dependent -- it happened to work locally but broke
+# on deployment. spec_from_file_location sidesteps that entirely by loading
+# the file directly, and REPO_ROOT is computed from this file's own location
+# so it works no matter where the repo is cloned/deployed.
+REPO_ROOT = Path(__file__).resolve().parent.parent
+_spec = importlib.util.spec_from_file_location(
+    "scenario_logic", REPO_ROOT / "src" / "08_scenario_logic.py"
+)
+scenario_logic = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(scenario_logic)
 
 st.set_page_config(page_title="V/Line Patronage Forecast", layout="wide")
 

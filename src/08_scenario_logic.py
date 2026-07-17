@@ -1,3 +1,4 @@
+
 """
 Day 3 - Forecasting & Scenario Simulation logic
 Kept separate from app.py so the "business logic" (how we forecast, how
@@ -7,9 +8,13 @@ Streamlit UI code.
 import pandas as pd
 import numpy as np
 import joblib
+from pathlib import Path
 
-MODEL_PATH = "/home/claude/vline-demand-forecasting/models/xgboost_final.joblib"
-DATA_PATH = "/home/claude/vline-demand-forecasting/data/processed/full_features.csv"
+# Paths relative to this file's location, NOT hardcoded to any one machine.
+# This file lives in <repo_root>/src/, so repo root is one level up.
+REPO_ROOT = Path(__file__).resolve().parent.parent
+MODEL_PATH = REPO_ROOT / "models" / "xgboost_final.joblib"
+DATA_PATH = REPO_ROOT / "data" / "processed" / "full_features.csv"
 
 
 def load_model_and_data():
