@@ -1,0 +1,4 @@
+Model,MAPE (%),MAE (boardings),RMSE (boardings)
+Linear Regression,11.82,229807,292329
+Prophet,9.0,175769,219197
+XGBoost,6.28,125498,177228
